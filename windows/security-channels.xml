@@ -1,0 +1,13 @@
+<!-- Merge the two localfile blocks once inside the existing ossec_config. -->
+<ossec_config>
+  <localfile>
+    <location>Microsoft-Windows-TaskScheduler/Operational</location>
+    <log_format>eventchannel</log_format>
+    <query>Event/System[EventID=106]</query>
+  </localfile>
+  <localfile>
+    <location>Microsoft-Windows-Windows Defender/Operational</location>
+    <log_format>eventchannel</log_format>
+    <query>Event/System[EventID=5007]</query>
+  </localfile>
+</ossec_config>

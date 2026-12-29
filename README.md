@@ -82,3 +82,25 @@ After testing, use `subst Z: /D` only if you created that mapping for the lab. T
 
 ![Wazuh Detection Results](screenshots/01-all-detections.png)
 
+
+## Additional Security Features
+
+| Feature | Rule ID | Status |
+|---|---|---|
+| Scheduled Task Detection | 110105 | Live verified |
+| Windows Defender Exclusion Monitoring | 110106 | Historical pattern verified |
+| Clipboard Activity Monitoring | 110107 | Live verified |
+| Known Keylogger File Indicator | 110201 | SCA verified |
+| Simulated Suspicious File Detection | 110202 | SCA verified |
+
+### Additional Capabilities
+
+- Metadata-only clipboard activity monitoring
+- Scheduled task registration detection
+- Windows Defender exclusion change monitoring
+- Custom Security Configuration Assessment policies
+- Process and network event correlation through ProcessGuid
+- Automated security rule testing
+
+[Detailed security assessment and testing documentation](docs/security-checks.md)
+

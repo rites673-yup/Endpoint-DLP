@@ -1,0 +1,24 @@
+policy:
+  id: "dlp_keylogger_check"
+  file: "dlp_keylogger_check.yml"
+  name: "DLP Keylogger Indicator Assessment"
+  description: "Check for selected suspicious files and lab indicators."
+requirements:
+  title: "Check Windows environment"
+  description: "Verify Windows system directory exists."
+  condition: all
+  rules:
+    - 'd:C:\Windows\System32'
+checks:
+  - id: 110201
+    title: "Ensure known Snake Keylogger file indicator is absent"
+    description: "Check for a documented Snake Keylogger variant."
+    condition: all
+    rules:
+      - 'not f:C:\Users\PROFILE_NAME\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\chsg\sgosr.exe'
+  - id: 110202
+    title: "Ensure simulated suspicious executable is absent"
+    description: "Harmless DLP laboratory indicator."
+    condition: all
+    rules:
+      - 'not f:C:\Users\PROFILE_NAME\AppData\Roaming\DLP-Lab\suspicious_test.exe'

@@ -1,0 +1,19 @@
+<group name="dlp_lab,">
+  <rule id="110105" level="6">
+    <if_sid>67014</if_sid>
+    <field name="win.system.eventID">^106$</field>
+    <description>DLP Alert - Scheduled task registered. Review for potential persistence.</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <rule id="110106" level="10">
+    <if_sid>62154</if_sid>
+    <field name="win.system.message" type="pcre2">(?i)\\+Exclusions\\+</field>
+    <description>DLP Alert - Windows Defender exclusion configuration changed.</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+</group>

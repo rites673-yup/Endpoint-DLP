@@ -1,0 +1,8 @@
+<group name="dlp_lab,">
+  <rule id="110107" level="5">
+    <if_sid>60600</if_sid>
+    <field name="win.system.providerName">^DLP-Clipboard$</field>
+    <field name="win.system.eventID">^7001$</field>
+    <description>DLP Alert - Clipboard activity detected on Windows endpoint</description>
+  </rule>
+</group>
