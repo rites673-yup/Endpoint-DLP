@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Endpoint DLP | Setup</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{font:17px/1.6 system-ui;max-width:880px;margin:auto;padding:4vw;background:#fafbf8;color:#183441}h2{margin-top:2em;color:#006b60;border-top:1px solid #a6cbc4;padding-top:1em}pre{background:#102f40;color:#f1fcfa;padding:17px;border-radius:8px;overflow:auto}a{color:#006b60;overflow-wrap:anywhere}td,th{padding:8px;text-align:left;border-bottom:1px solid #ccc}li{margin:8px 0}</style>
+</head>
+<body>
+<h1 id="endpoint-dlp--windows-monitoring-lab">Endpoint DLP | Windows
+monitoring lab</h1>
+<p>Ritesh Bhowmick · Technical interview project</p>
+<h2 id="start-here">Start here</h2>
+<p>Extract the ZIP to Downloads. Open demo/Practice.html in Edge and
+click the eight examples. These are simulated outcomes. A real alert
+comes from the Wazuh dashboard after installation. No Python, Java or
+Streamlit is required for the live lab.</p>
+<p><strong>Goal</strong> — Monitor a dummy employee CSV as it is
+created, edited, copied and deleted. The earlier Streamlit project
+inspected content. This separate lab observes Windows activity.</p>
+<p><strong>How it works</strong> — Sysmon records selected Windows
+process, network and file events. The Wazuh agent forwards them and
+independently watches a folder using File Integrity Monitoring (FIM).
+The Linux manager applies rules. The indexer stores alerts and the
+dashboard displays them.</p>
+<p><strong>Scope</strong> — Use only an authorized disposable Windows 11
+x64 lab and fresh Ubuntu VM. Take snapshots first. The rules target a
+named folder on any drive. They cannot independently confirm USB use,
+identify actual uploads or detect every keylogger. The lab uses an empty
+file as a weak malware indicator. No keystroke or clipboard collection,
+automatic blocking or process termination. Process events may contain
+command arguments. Keep credentials out of commands.</p>
+<h2 id="1--prepare-ubuntu">1 · Prepare Ubuntu</h2>
+<p>A virtual machine (VM) runs Linux inside Windows. If you have a
+dedicated Ubuntu machine skip VM creation. For a single laptop 16 GB or
+more total RAM is a practical starting point. With 8 GB total use
+another Linux computer or practice offline.</p>
+<ol type="1">
+<li>Install VirtualBox from <a
+href="https://www.virtualbox.org/wiki/Downloads">https://www.virtualbox.org/wiki/Downloads</a>
+and download the Ubuntu Server 24.04 LTS amd64 ISO from <a
+href="https://releases.ubuntu.com/24.04/">https://releases.ubuntu.com/24.04/</a>
+. The ISO is the installer image.</li>
+<li>In VirtualBox choose New, enter DLP-Server, select the ISO and skip
+unattended installation. Assign 8192 MB RAM, 4 virtual CPUs and a new 60
+GB dynamic virtual disk.</li>
+<li>Under Tools → Network Manager create a host-only network with DHCP
+enabled. In VM Settings → Network keep Adapter 1 on NAT for downloads.
+Enable Adapter 2 as Host-only with that network. Do not forward ports to
+the internet.</li>
+<li>Start the VM. Accept DHCP and install only onto the new virtual
+disk. Create a username and password. Select Install OpenSSH Server for
+copying rules. Reboot and remove the ISO if prompted. Log in. Linux
+hides typed passwords.</li>
+<li>Run these commands in Ubuntu. Note the host-only IP address, for
+example 192.168.56.101. Match it to the VirtualBox host-only network.
+Ignore 127.0.0.1 and the NAT address. Enable DHCP on the second
+interface if it has no address.</li>
+</ol>
+<pre class="bash"><code>ip -br -4 addr
+whoami
+sudo apt update
+sudo apt install -y curl</code></pre>
+<h2 id="2--install-wazuh-on-ubuntu">2 · Install Wazuh on Ubuntu</h2>
+<p>This project targets Wazuh 4.14 XML rules. Run the official
+all-in-one installer on the fresh VM. Stop if the download fails.</p>
+<pre class="bash"><code>curl -fsSLO https://packages.wazuh.com/4.14/wazuh-install.sh &amp;&amp; sudo bash ./wazuh-install.sh -a
+sudo systemctl is-active wazuh-manager wazuh-indexer wazuh-dashboard</code></pre>
+<p>Expect three active services. Save the generated admin credentials
+privately. On Windows open https://YOUR_VM_IP in Edge with the real
+host-only IP. Verify the server address and certificate before trusting
+the lab certificate. Log in. Never upload the credential archive.</p>
+<h2 id="3--connect-windows">3 · Connect Windows</h2>
+<ol type="1">
+<li>Open Start → PowerShell → Run as administrator. Keep this window
+open. Replace the sample IP below.</li>
+</ol>
+<pre class="powershell"><code>$Server = &#39;192.168.56.101&#39;
+Test-NetConnection $Server -Port 1515
+Test-NetConnection $Server -Port 1514</code></pre>
+<ol start="2" type="1">
+<li>Expect TcpTestSucceeded True twice. If not, check the host-only
+network and firewall. Allow only the Windows lab host on the VM for TCP
+443 (dashboard), 1515 (enrollment), 1514 (events) and 22 (SSH). Keep
+firewalls on.</li>
+<li>In Wazuh open Agents management → Summary → Deploy new agent. Choose
+Windows MSI, enter the VM IP, use a unique agent name like Ritesh-Win11
+and keep the default group. Run the generated installation command in
+Administrator PowerShell. Use the 4.14 agent matching the manager.</li>
+<li>Run these commands. Wait for Active on the dashboard.</li>
+</ol>
+<pre class="powershell"><code>Start-Service WazuhSvc
+Get-Service WazuhSvc</code></pre>
+<h2 id="4--install-sysmon-and-configure-the-agent">4 · Install Sysmon
+and configure the agent</h2>
+<ol type="1">
+<li>Open the extracted folder containing README.md. Copy its path from
+File Explorer. Substitute that path below if different.</li>
+</ol>
+<pre class="powershell"><code>Set-Location &quot;$HOME\Downloads\Endpoint-DLP&quot;
+Get-ChildItem
+New-Item -ItemType Directory -Force &#39;C:\DLP-Lab\Confidential&#39;
+Get-Service &#39;Sysmon*&#39; -ErrorAction SilentlyContinue</code></pre>
+<ol start="2" type="1">
+<li>If Sysmon already exists use a fresh lab endpoint to preserve the
+existing policy. Otherwise download Sysmon from <a
+href="https://learn.microsoft.com/sysinternals/downloads/sysmon">https://learn.microsoft.com/sysinternals/downloads/sysmon</a>
+. Extract the Microsoft ZIP into C:\Tools\Sysmon and confirm
+Sysmon64.exe is there.</li>
+</ol>
+<pre class="powershell"><code>&amp; &#39;C:\Tools\Sysmon\Sysmon64.exe&#39; -accepteula -i &quot;$PWD\windows\sysmon.xml&quot;
+Get-Service Sysmon64
+&amp; &#39;C:\Tools\Sysmon\Sysmon64.exe&#39; -c</code></pre>
+<ol start="3" type="1">
+<li>Check that the service is Running. Back up the configuration once
+before editing. Preserve any existing backup.</li>
+</ol>
+<pre class="powershell"><code>$Conf = &#39;C:\Program Files (x86)\ossec-agent\ossec.conf&#39;
+if (!(Test-Path &quot;$Conf.before-dlp&quot;)) { Copy-Item $Conf &quot;$Conf.before-dlp&quot; }
+notepad .\windows\agent-snippets.txt
+notepad $Conf</code></pre>
+<ol start="4" type="1">
+<li>Copy only the XML from section A into ossec.conf just before the
+closing ossec_config tag, outside other sections. Skip A if the channel
+is already collected. Find the existing syscheck section, make sure
+disabled is set to no and paste only the directories line from B before
+the closing syscheck tag. Keep existing entries. Save with Ctrl+S.</li>
+</ol>
+<pre class="powershell"><code>Restart-Service WazuhSvc
+Get-Service WazuhSvc
+Get-Content &#39;C:\Program Files (x86)\ossec-agent\ossec.log&#39; -Tail 40</code></pre>
+<p>Wait for the initial FIM scan to finish. It establishes the
+baseline.</p>
+<h2 id="5--add-custom-rules">5 · Add custom rules</h2>
+<p>In the same PowerShell window transfer the file. Replace the example
+username and address with your Ubuntu details. Check the SSH fingerprint
+against the VM using sudo ssh-keygen -lf
+/etc/ssh/ssh_host_ed25519_key.pub before accepting an ED25519 key. Use
+your Ubuntu password.</p>
+<pre class="powershell"><code>scp .\manager\dlp_rules.xml ritesh@192.168.56.101:dlp_rules.xml</code></pre>
+<p>If scp is unavailable install OpenSSH Client from Windows Optional
+Features or manually paste the XML into nano ~/dlp_rules.xml in Ubuntu.
+Save with Ctrl+O, Enter, Ctrl+X.</p>
+<p>In Ubuntu run the first line alone. If it prints any conflicting IDs,
+stop and resolve duplicates. Otherwise run the remaining lines. A
+separate file preserves local_rules.xml.</p>
+<pre class="bash"><code>sudo grep -RE &#39;id=&quot;11010[1-4]&quot;&#39; /var/ossec/etc/rules/
+sudo install -o root -g wazuh -m 640 ~/dlp_rules.xml /var/ossec/etc/rules/dlp_rules.xml
+sudo /var/ossec/bin/wazuh-analysisd -t &amp;&amp; sudo systemctl restart wazuh-manager
+sudo systemctl is-active wazuh-manager</code></pre>
+<p>Continue only after successful validation and an active manager. Wait
+for the Windows agent to reconnect.</p>
+<h2 id="6--run-the-demo">6 · Run the demo</h2>
+<p>Open Threat hunting → Events and select the last 15 minutes. In
+PowerShell in the project folder review and run the script.</p>
+<pre class="powershell"><code>Get-Content .\windows\Demo.ps1
+.\windows\Demo.ps1</code></pre>
+<p>It creates a unique dummy CSV, edits it, copies it and deletes only
+its generated original. It pauses six seconds between actions. The copy
+remains in C:\DLP-Export.</p>
+<p><strong>Optional network and marker tests</strong> — This repeats the
+test, creates a zero-byte .exe marker in the lab profile folder and
+requests public HTTP headers from example.com. It sends no document. Use
+only with permission for outbound requests. Do not run the marker.</p>
+<pre class="powershell"><code>.\windows\Demo.ps1 -Network -Marker</code></pre>
+<p><strong>Optional USB</strong> — Verify the drive letter of your own
+test USB in File Explorer. If it is E, run the following. Replace E if
+needed. The script creates DLP-Export there and leaves a dummy CSV.</p>
+<pre class="powershell"><code>.\windows\Demo.ps1 -Drive E</code></pre>
+<p><strong>Manual alternative if scripts are restricted</strong> — In
+Notepad save a new sample.csv with fictional values in
+C:\DLP-Lab\Confidential using All Files. Wait ten seconds, edit and
+save, then wait again. Create C:\DLP-Export and copy the CSV into it.
+Delete only the test original. Copy notes.txt into the export folder as
+a negative control.</p>
+<h2 id="7--verify-alerts">7 · Verify alerts</h2>
+<p>Refresh the dashboard. Search one expression at a time. Expand each
+event and compare the time, agent name, path and process. These are
+expected outcomes. Built-in rules can take precedence.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Search</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create CSV</td>
+<td>rule.id:554</td>
+<td>File appeared in watched folder</td>
+</tr>
+<tr class="even">
+<td>Edit CSV</td>
+<td>rule.id:550</td>
+<td>Monitored file changed</td>
+</tr>
+<tr class="odd">
+<td>Delete CSV</td>
+<td>rule.id:553</td>
+<td>File disappeared</td>
+</tr>
+<tr class="even">
+<td>Copy CSV</td>
+<td>rule.id:110101</td>
+<td>Sysmon 11 saw a matching destination</td>
+</tr>
+<tr class="odd">
+<td>Start curl</td>
+<td>rule.id:110102</td>
+<td>Sysmon 1 recorded a launch</td>
+</tr>
+<tr class="even">
+<td>Connect with curl</td>
+<td>rule.id:110103</td>
+<td>Sysmon 3 recorded a connection</td>
+</tr>
+<tr class="odd">
+<td>Empty marker</td>
+<td>rule.id:110104</td>
+<td>Sysmon 11 saw an executable name in the lab profile folder</td>
+</tr>
+<tr class="even">
+<td>Copy notes.txt</td>
+<td>rule.id:110101</td>
+<td>No new match for notes.txt</td>
+</tr>
+</tbody>
+</table>
+<p>Use rule.groups:dlp_lab for all custom alerts. FIM paths appear under
+syscheck.path. Compare data.win.eventdata.processGuid manually between
+curl events 1 and 3. Verify drive type separately before claiming USB
+use. To establish a real upload, check destination service audit
+logs.</p>
+<h2 id="8--troubleshoot">8 · Troubleshoot</h2>
+<p>Check the time range, agent status and local Windows logs first.</p>
+<pre class="powershell"><code>Get-WinEvent -FilterHashtable @{LogName=&#39;Microsoft-Windows-Sysmon/Operational&#39;;Id=1,3,11} -MaxEvents 12 | Format-List TimeCreated,Id,Message</code></pre>
+<p>If local events exist but no dashboard alerts appear, confirm agent
+channel settings and check the Ubuntu manager.</p>
+<pre class="bash"><code>sudo tail -n 60 /var/ossec/logs/ossec.log
+sudo tail -n 300 /var/ossec/logs/alerts/alerts.json | grep -Ei &#39;dlp_lab|DLP-Export|DLP-Lab|curl.exe&#39;
+sudo grep -En &#39;id=&quot;616(03|05|13)&quot;&#39; /var/ossec/ruleset/rules/*sysmon*</code></pre>
+<p>Check default parent IDs 61603 for process, 61605 for network and
+61613 for file creation. Verify decoded field names if your build
+differs. Raw events may exist without dashboard alerts. If alerts appear
+only on the manager check sudo systemctl status filebeat and the
+dashboard time range.</p>
+<p>Missing FIM events? Confirm the folder existed before restarting the
+agent and repeat after baseline completion. Missing network events?
+Check DNS and internet access. A redirected Windows profile may change
+the marker path. Keep antivirus enabled.</p>
+<h2 id="9--interview-and-submission">9 · Interview and submission</h2>
+<p>Save redacted screenshots of the active agent, one FIM change and a
+custom alert. Record actual results and timestamps. Keep passwords,
+private logs and real employee data out of GitHub. Open GitHub → New
+repository → Add file → Upload files. Upload the extracted project
+contents and review before committing.</p>
+<p>After successful testing you can say “I monitored a folder containing
+dummy employee data. Wazuh detected changes to the original file. Sysmon
+recorded a new CSV in the export folder. My rule flagged that write for
+review. I would verify the device and destination logs before reporting
+a confirmed leak.”</p>
+<p>Optional Python 3 developer check from the project folder</p>
+<pre class="powershell"><code>python .\demo\test_rules.py</code></pre>
+<p>This checks XML parsing and ten pattern examples. It cannot validate
+Windows logging, Wazuh decoding or delivery.</p>
+<h2 id="10--undo-the-lab">10 · Undo the lab</h2>
+<p>Prefer reverting dedicated snapshots. Otherwise restore the agent
+backup only if no later changes need preserving. Run these in the same
+PowerShell window. Uninstall Sysmon only if you installed it solely for
+this lab.</p>
+<pre class="powershell"><code>Copy-Item &quot;$Conf.before-dlp&quot; $Conf -Force
+Restart-Service WazuhSvc
+&amp; &#39;C:\Tools\Sysmon\Sysmon64.exe&#39; -u</code></pre>
+<p>Remove the lab agent through Windows Installed Apps if no longer
+required. Remove only your generated copies and markers. On Ubuntu
+remove the added rules from the active folder.</p>
+<pre class="bash"><code>sudo mv /var/ossec/etc/rules/dlp_rules.xml ~/dlp_rules.disabled
+sudo systemctl restart wazuh-manager</code></pre>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><a
+href="https://documentation.wazuh.com/4.14/quickstart.html">https://documentation.wazuh.com/4.14/quickstart.html</a></li>
+<li><a
+href="https://documentation.wazuh.com/4.14/user-manual/ruleset/rules/custom.html">https://documentation.wazuh.com/4.14/user-manual/ruleset/rules/custom.html</a></li>
+<li><a
+href="https://documentation.wazuh.com/4.14/user-manual/capabilities/file-integrity/basic-settings.html">https://documentation.wazuh.com/4.14/user-manual/capabilities/file-integrity/basic-settings.html</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon</a></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,15 @@
+*.log
+*.pem
+*.key
+*.pfx
+*.crt
+*.tar
+*.zip
+*.bak
+.env
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+wazuh-install-files*
+*backup*

@@ -1,0 +1,9 @@
+A. Inside <ossec_config>, alongside other <localfile> blocks, once only
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+  <query>Event/System[EventID=1 or EventID=3 or EventID=11]</query>
+</localfile>
+
+B. Inside the existing <syscheck> section, once only
+<directories realtime="yes" check_all="yes">C:\DLP-Lab\Confidential</directories>

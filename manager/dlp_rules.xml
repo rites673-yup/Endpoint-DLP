@@ -1,0 +1,29 @@
+﻿<group name="dlp_lab,">
+
+  <rule id="110101" level="8">
+    <if_sid>61613</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)^[a-z]:\x5c{1,2}(?:VirtualUSB\x5c{1,2})?DLP-Export\x5c{1,2}.+\.(csv|xlsx|pdf|zip)$</field>
+    <description>DLP Alert - Potential sensitive file export detected: $(win.eventdata.targetFilename)</description>
+  </rule>
+
+  <rule id="110102" level="5">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\curl\.exe$</field>
+    <description>DLP lab - curl started by $(win.eventdata.user)</description>
+  </rule>
+
+  <rule id="110103" level="7">
+    <if_sid>61605</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\curl\.exe$</field>
+    <field name="win.eventdata.initiated" type="pcre2">(?i)^true$</field>
+    <description>DLP lab - curl initiated connection to $(win.eventdata.destinationIp)</description>
+  </rule>
+
+  <rule id="110104" level="8">
+    <if_sid>61613</if_sid>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)\x5c{1,2}AppData\x5c{1,2}Roaming\x5c{1,2}DLP-Lab\x5c{1,2}[^\\]+\.exe$</field>
+    <description>DLP lab - Investigate executable name in lab profile folder $(win.eventdata.targetFilename)</description>
+  </rule>
+
+</group>
+

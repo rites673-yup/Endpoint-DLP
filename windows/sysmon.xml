@@ -1,0 +1,14 @@
+<Sysmon schemaversion="4.90">
+  <EventFiltering>
+    <ProcessCreate onmatch="include">
+      <Image condition="end with">\curl.exe</Image>
+    </ProcessCreate>
+    <NetworkConnect onmatch="include">
+      <Image condition="end with">\curl.exe</Image>
+    </NetworkConnect>
+   <FileCreate onmatch="include">
+    <TargetFilename condition="contains any">\DLP-Export\;\AppData\Roaming\DLP-Lab\</TargetFilename>
+</FileCreate>
+    <ClipboardChange onmatch="include"/>
+  </EventFiltering>
+</Sysmon>

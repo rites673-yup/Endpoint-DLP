@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Endpoint DLP | Practice</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;background:#f5f6f2;color:#162f39;padding:6vw 24px;font:17px/1.55 system-ui}main{display:grid;grid-template-columns:1fr 1.4fr;gap:20px}button{display:block;text-align:left;font:inherit;padding:13px 18px;width:100%;border:1px solid #ccd8d9;border-radius:9px;background:white;color:inherit;cursor:pointer;margin-bottom:9px}button:hover,button[aria-pressed=true]{background:#105c57;color:white}article{background:#122f3d;color:white;padding:26px;border-radius:14px;overflow-wrap:anywhere}small{color:#17736a;font-weight:700;letter-spacing:2px}h1{letter-spacing:-1.4px;line-height:1.15}b{color:#8debd3}code{color:#ffda9f}footer{margin-top:25px;font-size:14px}@media(max-width:650px){main{display:block}}
+</style>
+<small>ENDPOINT DLP &nbsp; / &nbsp; OFFLINE PRACTICE</small>
+<h1>What triggered the alert?</h1><p>Choose a simulated action. These are sample outcomes. This page has no connection to a live agent.</p>
+<main><nav></nav><article aria-live="polite"></article></main>
+<footer>Interview tip · Name the evidence first. Then explain what else you would check.</footer>
+<script>
+const samples=[
+["Create a CSV","FIM · 554","File added","Confidential / dummy.csv","The agent saw a new file after its baseline scan. It did not read the salary data to classify it."],
+["Edit the CSV","FIM · 550","File changed","Confidential / dummy.csv","Compare the old and new hashes. Check whether the edit was expected."],
+["Copy to export folder","Sysmon 11 · 110101","Review the destination","E:\\DLP-Export\\dummy.csv","The destination and extension match. Confirm the drive type and correlate with the source before calling this a USB transfer."],
+["Delete the original","FIM · 553","File deleted","Confidential / dummy.csv","The original disappeared. A deletion alone cannot prove that a copy exists."],
+["Start curl","Sysmon 1 · 110102","Process started","curl.exe","Look at the process GUID and timestamp. Starting a tool is not evidence of an upload."],
+["Connect to a website","Sysmon 3 · 110103","Connection initiated","curl.exe → example.com:443","Compare the process GUID to the launch event. The test requests headers only. Check proxy logs for any actual file transfer."],
+["Create an empty .exe","Sysmon 11 · 110104","Investigate a filename","AppData\\Roaming\\DLP-Lab\\empty.exe","This marker contains zero bytes. Check the file type and origin. No keystrokes were captured."],
+["Copy ordinary notes","Negative control","No custom export alert","E:\\DLP-Export\\notes.txt","The export rule only matches CSV, XLSX, PDF and ZIP extensions. A raw Sysmon event may still exist."]];
+const nav=document.querySelector('nav');
+samples.forEach(([label,id,title,path,why],i)=>{
+let btn=document.createElement('button');btn.textContent=label;nav.append(btn);
+btn.onclick=()=>{for(const b of nav.children)b.setAttribute('aria-pressed',b===btn);
+document.querySelector('article').innerHTML='<b>'+id+'</b><h2>'+title+'</h2><code>'+path+'</code><p>'+why+'</p>'};
+if(i===2)btn.click()})
+</script></html>
